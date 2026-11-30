@@ -47,17 +47,30 @@ const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{10,}$/;
 const SITE_ORIGINS = ['https://www.everyshingleheart.com', 'https://everyshingleheart.com'];
 const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
 
-// PLACEHOLDER: when FDACS approves the registration, add "Florida registration no.
-// CH_____." after the first sentence about the foundation, together with the same
-// text in index.html and thank-you.html. Florida asks for the state of the principal
-// place of business (s. 496.411(2)(a)), not the city.
+// PLACEHOLDER: once FDACS approves the small-charity filing and Check-A-Charity lists
+// the CH number, add "Florida registration no. CH______." after the first sentence of
+// FLORIDA_STATEMENT, with the same text in index.html and thank-you.html. Copy the CH
+// number exactly; never use the CHA application number. Showing it is optional while
+// the charity is exempt (s. 496.411(6) covers registrants), but the statement itself
+// is required on every solicitation, confirmation and receipt (s. 496.411(3) names
+// charities exempt under s. 496.406(1)(d)). Florida asks for the state of the
+// principal place of business (s. 496.411(2)(a)), not the city.
+const FLORIDA_STATEMENT =
+  'Every Shingle Heart Inc has its principal place of business in Florida. A COPY OF THE ' +
+  'OFFICIAL REGISTRATION AND FINANCIAL INFORMATION MAY BE OBTAINED FROM THE DIVISION OF ' +
+  'CONSUMER SERVICES BY CALLING TOLL-FREE WITHIN THE STATE. REGISTRATION DOES NOT IMPLY ' +
+  'ENDORSEMENT, APPROVAL, OR RECOMMENDATION BY THE STATE. 1-800-HELP-FLA (435-7352), FDACS.gov.';
+
 const SUBMIT_TEXT =
   'By completing this gift, you confirm you are not a foreign source of concern as defined in ' +
-  'section 496.404, Florida Statutes. Every Shingle Heart Inc has its principal ' +
-  'place of business in Florida. A COPY OF THE OFFICIAL REGISTRATION AND FINANCIAL ' +
-  'INFORMATION MAY BE OBTAINED FROM THE DIVISION OF CONSUMER SERVICES BY CALLING TOLL-FREE ' +
-  'WITHIN THE STATE. REGISTRATION DOES NOT IMPLY ENDORSEMENT, APPROVAL, OR RECOMMENDATION BY ' +
-  'THE STATE. 1-800-HELP-FLA (435-7352), FDACS.gov.';
+  'section 496.404, Florida Statutes. ' + FLORIDA_STATEMENT;
+
+// Footer on the invoice Stripe emails as a one-time gift's receipt. Monthly gifts use
+// the default invoice footer set in the Stripe Dashboard, which should carry the same text.
+const RECEIPT_FOOTER =
+  'Thank you for your gift. No goods or services were provided in exchange for it. ' +
+  "Every Shingle Heart Inc has not yet received an IRS determination of 501(c)(3) status, so we can't " +
+  'yet confirm that gifts are tax-deductible. ' + FLORIDA_STATEMENT;
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -183,7 +196,7 @@ function checkoutParams({ frequency, giftCents, feeCents, origin }) {
       customer_creation: 'always',
       invoice_creation: {
         enabled: true,
-        invoice_data: { metadata: { gift_type: 'onetime', source: SOURCE } },
+        invoice_data: { metadata: { gift_type: 'onetime', source: SOURCE }, footer: RECEIPT_FOOTER },
       },
       payment_intent_data: { description: 'One-time gift to Every Shingle Heart', metadata: meta },
       custom_text: { submit: { message: SUBMIT_TEXT } },
