@@ -59,7 +59,7 @@ There is no webhook yet. Add one only when something needs it (branded receipts,
 
 | Variable | Local (`.env.local`) | Preview | Production |
 | --- | --- | --- | --- |
-| `STRIPE_SECRET_KEY` | sandbox secret key | sandbox secret key (Sensitive) | restricted live-mode key "everyshingleheart.com" (Sensitive), set 2026-11-27 |
+| `STRIPE_SECRET_KEY` | sandbox secret key | sandbox secret key (Sensitive) | restricted live-mode key "everyshingleheart.com" (Sensitive), set 2026-11-27. Permissions: Checkout Sessions Write, Products Read, Balance Read and Balance transaction sources Read (the last two for `/api/fund`) |
 | `STRIPE_PORTAL_LOGIN_URL` | sandbox portal login link | sandbox portal login link | live portal login link, set 2026-11-27 |
 
 `VERCEL_ENV` comes from Vercel. The function only accepts a live key in Production and only a test key everywhere else. A missing or mismatched key returns 503, and the page shows "Online giving is paused right now."
@@ -113,18 +113,14 @@ Replace them before go-live (see the checklist below).
 
 ## Updating the fund progress bar
 
-The homepage fund tracker shows dollars raised, plus dollars pledged on signed-pending contracts, toward the $50,000 2026 goal. To update it, edit `index.html` and search for `FUND_RAISED`:
+The homepage fund tracker shows dollars raised toward the $50,000 2026 goal, and it is live:
 
-```js
-var FUND_RAISED = 1400;           // dollars actually in the fund
-var FUND_PLEDGED = 2600;          // dollars pledged on signed-pending contracts
-var FUND_GOAL = 50000;            // 2026 dollar goal
-var LAST_UPDATED = '2026-10-06';  // display date; ISO YYYY-MM-DD
-```
+- `GET /api/fund` (`api/fund.js`) returns `FUND_BASELINE_CENTS` (money raised outside Stripe, $2,500 as of 2026-11-30) plus Stripe's net since 2026-11-30 00:00 Eastern: gifts after Stripe's fees, minus refunds, disputes and other Stripe fees. Bank (ACH) gifts count once the bank confirms them. Payouts are ignored. The total is rounded to whole dollars.
+- Each warm function instance asks Stripe at most once every 5 minutes, and Vercel's edge caches the answer for 5 minutes, so the bar trails a new gift by up to about 5 minutes. Stripe limits read requests on low-volume accounts, so don't shorten these much.
+- The page shows the built-in `FUND_RAISED` first, swaps in the live total, and re-checks every 3 minutes while open. If `/api/fund` fails, the built-in figure stays.
+- Pledges aren't shown.
 
-Change the values, commit and push to `main`, and Vercel deploys. The bar animates in on first scroll into view. If the goal changes, also update the goal text in the fund card ($50,000, plus `aria-valuemax`), the vision copy and the $50k stat.
-
-Stripe gifts don't move the bar automatically yet. A Stripe-fed total is planned for a later phase; offline money and pledges will stay manual.
+To add money raised outside Stripe (a check, a cash gift), raise `FUND_BASELINE_CENTS` in `api/fund.js`, and `FUND_RAISED` / `LAST_UPDATED` plus the "$2,500", "5% of goal" and `aria-valuenow` figures in the fund card markup in `index.html`, in the same deploy. Don't add money that will also come through Stripe, or it counts twice. If the goal changes, update `FUND_GOAL_DOLLARS`, `FUND_GOAL`, the goal text in the fund card ($50,000, plus `aria-valuemax`), the vision copy and the $50k stat.
 
 ## Go-live checklist
 
@@ -142,7 +138,7 @@ Items marked ⚠️ block public promotion of the domain or live payments.
 - [ ] **Roll the sandbox key** used during testing, once preview testing is finished.
 - [ ] ⚠️ **Set up `hello@everyshingleheart.com`.** It becomes the support email on every Stripe receipt. Easiest path: GoDaddy → Email Forwarding → forward `hello@` to your existing inbox (free, ~2 minutes). Or use a real inbox provider (Google Workspace, iCloud+ custom domain).
 - [ ] ⚠️ **Legal review on the 501(c)(3) copy.** The trust bar and footer both say "501(c)(3) status pending", which is only true once Form 1023 or 1023-EZ has been filed. Florida incorporation and an EIN are not 501(c)(3) status. Once the IRS determination letter is issued, swap for actual language and add the EIN. Until then, the copy must not call gifts tax-deductible: donors have no assurance until the IRS approves, and gifts become deductible only if the IRS recognizes exemption covering the gift date (retroactive to incorporation when the application is filed within 27 months after the end of the month of incorporation). Have a nonprofit-specialist CPA or attorney review.
-- [ ] **Abuse controls**: Vercel Firewall rate limit on `/api/donate` (10 requests per 60 s per IP) switched from Log to 429, and GitHub secret-scanning push protection on.
+- [ ] **Abuse controls**: Vercel Firewall rate limits (set 2026-11-30, both returning 429): `POST /api/donate` 30 requests per 60 s per IP, `GET /api/fund` 120 per 60 s per IP. Still to do: GitHub secret-scanning push protection on.
 - [ ] **Live smoke test**: a real $5 one-time gift and a $5 monthly gift, check Checkout, the thank-you page and the receipt emails, then refund and cancel.
 - [ ] **Upgrade the nomination flow.** Currently `mailto:`. It works immediately, but a Google Form or Typeform gives you a structured intake, database, and file uploads. Swap the `<a href="mailto:...">` under the Nominate card.
 - [ ] **Replace the placeholder logo.** The current SVG is a first-pass shingled heart. Swap the two inline SVG blocks in `index.html` (search for `shingleCourseSmall` and `shingleCourseHero`) when the real logo is ready.
