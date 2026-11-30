@@ -1008,7 +1008,7 @@
     width: 6px;
     opacity: 0.4;
   }
-  /* Pledged segment: dollars under signed-pending contracts, sitting between
+  /* Pledged segment (unused: FUND_PLEDGED stays 0), sitting between
      raised and the empty remainder. Diagonal-stripe fill signals "coming in,
      not yet in the fund". */
   .fund-bar-pledged {
@@ -1667,7 +1667,7 @@
     </div>
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span><strong>Contractor-led</strong>, homeowner-first</span>
+      <span><strong>Board-governed</strong>, homeowner-first</span>
     </div>
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
@@ -1709,7 +1709,7 @@
         <article class="path-card">
           <div class="path-num">i. <small>Give</small></div>
           <h3 class="path-title">Donate to the fund.</h3>
-          <p class="path-desc">Every dollar, after payment processing fees, goes to materials and labor for a specific family's roof. Operating costs are covered by partner companies, so <strong>your gift lands on a rooftop.</strong> Any amount helps, and recurring monthly gifts fund more roofs, faster.</p>
+          <p class="path-desc">Every dollar, after payment processing fees, goes to materials and labor for a specific family's roof. Operating costs are paid separately, so <strong>your gift lands on a rooftop.</strong> Any amount helps, and recurring monthly gifts fund more roofs, faster.</p>
           <a href="#donate" class="path-link">Give now <span class="arrow" aria-hidden="true">→</span></a>
         </article>
         <article class="path-card">
@@ -1759,22 +1759,11 @@
   <section class="block" id="partners">
     <div class="wrap">
       <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
-        <span class="cap" style="align-self:center">Founding Partners</span>
-        <h2 class="section-title display" style="margin:0 auto">The roofers building this with us.</h2>
-        <p class="section-lede" style="margin:1rem auto 0">The Every Shingle Heart network launches with these partner roofing companies. Each has committed to donating labor and materials for at least one full roof per year. This is who they are.</p>
+        <span class="cap" style="align-self:center">Partners</span>
+        <h2 class="section-title display" style="margin:0 auto">Roofers who want to help.</h2>
+        <p class="section-lede" style="margin:1rem auto 0">Our roofer network is forming. Roofing companies that join commit to donating labor and materials for at least one full roof per year.</p>
       </div>
-      <div class="partners-grid">
-        <a href="https://www.happyroof.com" class="partner-card" target="_blank" rel="noopener">
-          <div class="partner-mark">
-            <span class="partner-mark-text">HR</span>
-          </div>
-          <div class="partner-body">
-            <div class="partner-name">Happy Roof</div>
-            <div class="partner-region">Tampa Bay, Florida · Proud supporter</div>
-            <p class="partner-note">Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations. Its giving isn't tied to roof sales.</p>
-            <span class="partner-link">Visit happyroof.com <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+      <div class="partners-grid" style="grid-template-columns:1fr;max-width:440px">
         <div class="partner-card partner-card--open">
           <div class="partner-mark partner-mark--open" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -1789,6 +1778,24 @@
             <a href="mailto:hello@everyshingleheart.com?subject=Interested%20in%20partnering%20with%20Every%20Shingle%20Heart" class="partner-link">Talk to us <span aria-hidden="true">→</span></a>
           </div>
         </div>
+      </div>
+      <div class="section-head" id="supporters" style="text-align:center;margin:4rem auto clamp(2rem, 4vw, 3rem)">
+        <span class="cap" style="align-self:center">Supporters</span>
+        <h2 class="section-title display" style="margin:0 auto">Businesses that support our work.</h2>
+        <p class="section-lede" style="margin:1rem auto 0">These businesses make voluntary donations. Supporting Every Shingle Heart doesn't make a business part of our roofer network.</p>
+      </div>
+      <div class="partners-grid" style="grid-template-columns:1fr;max-width:440px">
+        <a href="https://www.happyroof.com" class="partner-card" target="_blank" rel="noopener">
+          <div class="partner-mark">
+            <span class="partner-mark-text">HR</span>
+          </div>
+          <div class="partner-body">
+            <div class="partner-name">Happy Roof</div>
+            <div class="partner-region">Tampa Bay, Florida · Proud supporter</div>
+            <p class="partner-note">Happy Roof is a proud supporter of Every Shingle Heart and makes voluntary, unrestricted donations. Its giving isn't tied to roof sales.</p>
+            <span class="partner-link">Visit happyroof.com <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1814,10 +1821,6 @@
             <div class="founder-attr-name">Miriam McKisic</div>
             <div class="founder-attr-role">Founder · Real-estate investor, Tampa Bay</div>
           </div>
-          <div class="founder-attr-partner">
-            <div class="cap" style="font-size:0.66rem">Proud supporter</div>
-            <div class="founder-attr-partner-name">Happy Roof · Tampa Bay</div>
-          </div>
         </div>
       </div>
     </div>
@@ -1832,7 +1835,7 @@
         <div class="fund-head">
           <span class="cap">The Foundation Fund</span>
           <h2 id="fund-title" class="section-title display">A community rebuilding roofs, dollar by dollar.</h2>
-          <p class="section-lede">Every gift, after payment processing fees, goes to materials and labor on a specific family's roof. Overhead is covered by partner companies, so the fund is exactly what it says it is.</p>
+          <p class="section-lede">Every gift, after payment processing fees, goes to materials and labor on a specific family's roof. Overhead is paid separately, so the fund is exactly what it says it is.</p>
         </div>
 
         <div class="fund-card">
@@ -1858,12 +1861,11 @@
 
           <div class="fund-meta">
             <span class="fund-percent" data-fund-percent>0% of goal</span>
-            <span class="fund-updated">Last updated <time datetime="2026-07-29" data-fund-updated>July 29, 2026</time></span>
+            <span class="fund-updated">Last updated <time datetime="2026-11-30" data-fund-updated>November 30, 2026</time></span>
           </div>
 
           <div class="fund-legend" aria-hidden="true">
             <span class="fund-legend-item"><span class="fund-legend-swatch fund-legend-swatch--raised"></span>Raised</span>
-            <span class="fund-legend-item"><span class="fund-legend-swatch fund-legend-swatch--pledged"></span>Pledged (signed-pending)</span>
             <span class="fund-legend-item"><span class="fund-legend-swatch fund-legend-swatch--remaining"></span>Remaining</span>
           </div>
 
@@ -2060,19 +2062,18 @@
 
   // Fund progress bar
   //
-  // TO UPDATE: change FUND_RAISED / FUND_PLEDGED / LAST_UPDATED below and
-  // redeploy. FUND_RAISED is dollars actually in the fund. FUND_PLEDGED is
-  // dollars committed on signed-pending contracts that haven't settled yet
-  // (shown as a diagonal-stripe segment next to the solid raised fill).
+  // TO UPDATE: change FUND_RAISED / LAST_UPDATED below and redeploy.
+  // FUND_RAISED is dollars actually in the fund. FUND_PLEDGED stays 0: the
+  // site doesn't show pledges or tie any amount to a business's sales.
   //
   // FUTURE: replace these static values with a fetch to Donorbox's public
   //         campaign totals endpoint (or a small JSON file you keep updated).
   //         Example wiring documented in the repo README.
   (function() {
-    var FUND_RAISED = 1400;           // dollars actually in the fund
-    var FUND_PLEDGED = 2600;          // dollars pledged on signed-pending contracts
+    var FUND_RAISED = 2500;           // dollars actually in the fund
+    var FUND_PLEDGED = 0;             // keep at 0: pledges aren't shown, only money in the fund
     var FUND_GOAL = 50000;            // 2026 dollar goal (part of a broader 6 roofs / 2 states / $50k target)
-    var LAST_UPDATED = '2026-10-06';  // display date; ISO YYYY-MM-DD
+    var LAST_UPDATED = '2026-11-30';  // display date; ISO YYYY-MM-DD
 
     function money(n) {
       return '$' + Math.round(n).toLocaleString('en-US');

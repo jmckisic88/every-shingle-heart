@@ -3,7 +3,7 @@
 Landing page for [everyshingleheart.com](https://everyshingleheart.com) — a national roofing foundation partnering with roofing companies to give free roof replacements and repairs to homeowners in need.
 
 **Founder**: Miriam McKisic
-**Founding partner**: Happy Roof (Tampa Bay)
+**Supporter**: Happy Roof (Tampa Bay), which makes voluntary, unrestricted donations; it is not a network partner
 
 ## Structure
 
